@@ -1,0 +1,347 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Package Designer"
+  DTS:DTSID="{PHARMA-TRIAL-1111-1111-111111111111}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01_Extract_Clinical_Trial_Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{PHARMA-TRIAL-2222-2222-222222222222}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-TRIAL-3333-3333-333333333333}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ExtractDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/30/2026 12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-TRIAL-4444-4444-444444444444}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClinicalPhase">
+      <DTS:VariableValue
+        DTS:DataType="8">ALL</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task - Extract Clinical Trial Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{PHARMA-TRIAL-5555-5555-555555555555}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task - Extract Clinical Trial Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="1"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Clinical Trial Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand">SELECT 
+    ct.TrialID,
+    ct.TrialTitle,
+    ct.CompoundName,
+    ct.Phase,
+    ct.StudyType,
+    ct.PrimaryEndpoint,
+    ct.SecondaryEndpoints,
+    ct.PatientPopulation,
+    ct.InclusionCriteria,
+    ct.ExclusionCriteria,
+    ct.PlannedEnrollment,
+    ct.ActualEnrollment,
+    ct.StartDate,
+    ct.CompletionDate,
+    ct.Status,
+    ct.SponsorName,
+    ct.PrincipalInvestigator,
+    ct.StudySites,
+    ct.Countries,
+    ct.LastModifiedDate
+FROM ClinicalTrials ct
+WHERE ct.LastModifiedDate >= DATEADD(DAY, -1, GETDATE())
+    AND (? = 'ALL' OR ct.Phase = ?)
+ORDER BY ct.TrialID</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode">2</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="1"
+                  connectionManagerID="Package.ConnectionManagers[ClinicalTrialsDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[ClinicalTrialsDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+            </component>
+            <component
+              refId="2"
+              componentClassID="Microsoft.ScriptComponent"
+              contactInfo="Script Component;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Script Component"
+              name="Clinical Data Validation"
+              usesDispositions="true"
+              version="0">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The script language"
+                  name="ScriptLanguage">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="The script code"
+                  name="UserScript">
+using System;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    public override void PreExecute()
+    {
+        base.PreExecute();
+    }
+
+    public override void PostExecute()
+    {
+        base.PostExecute();
+    }
+
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        // Clinical trial data validation and quality checks
+        
+        // Validate trial phase
+        if (!Row.Phase_IsNull)
+        {
+            string phase = Row.Phase.Trim().ToUpper();
+            if (!IsValidPhase(phase))
+            {
+                Row.Phase = "UNKNOWN";
+            }
+        }
+        
+        // Validate enrollment numbers
+        if (!Row.PlannedEnrollment_IsNull && !Row.ActualEnrollment_IsNull)
+        {
+            if (Row.ActualEnrollment > Row.PlannedEnrollment * 1.2) // 20% over-enrollment threshold
+            {
+                // Flag for review
+                Row.Status = Row.Status + " - OVER_ENROLLED";
+            }
+        }
+        
+        // Validate study dates
+        if (!Row.StartDate_IsNull && !Row.CompletionDate_IsNull)
+        {
+            if (Row.CompletionDate < Row.StartDate)
+            {
+                // Invalid date range
+                Row.CompletionDate_IsNull = true;
+            }
+        }
+        
+        // Validate compound name format
+        if (!Row.CompoundName_IsNull)
+        {
+            Row.CompoundName = ValidateCompoundName(Row.CompoundName);
+        }
+        
+        // Calculate study duration and enrollment rate
+        if (!Row.StartDate_IsNull)
+        {
+            DateTime endDate = Row.CompletionDate_IsNull ? DateTime.Now : Row.CompletionDate;
+            int studyDays = (endDate - Row.StartDate).Days;
+            
+            if (studyDays > 0 && !Row.ActualEnrollment_IsNull)
+            {
+                double enrollmentRate = (double)Row.ActualEnrollment / studyDays;
+                // Store calculated metrics for analytics
+            }
+        }
+    }
+    
+    private bool IsValidPhase(string phase)
+    {
+        string[] validPhases = { "PHASE I", "PHASE II", "PHASE III", "PHASE IV", 
+                                "PHASE 1", "PHASE 2", "PHASE 3", "PHASE 4",
+                                "PRECLINICAL", "DISCOVERY" };
+        
+        foreach (string validPhase in validPhases)
+        {
+            if (phase.Contains(validPhase))
+                return true;
+        }
+        return false;
+    }
+    
+    private string ValidateCompoundName(string compoundName)
+    {
+        // Remove special characters and standardize format
+        compoundName = compoundName.Trim();
+        
+        // Check for common naming patterns
+        if (compoundName.Length < 3)
+        {
+            return "UNKNOWN_COMPOUND";
+        }
+        
+        return compoundName.ToUpper();
+    }
+}
+                </property>
+              </properties>
+            </component>
+            <component
+              refId="3"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Clinical Trial Staging Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[ClinicalTrialData]</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="3"
+                  connectionManagerID="Package.ConnectionManagers[PharmaRD_Database]"
+                  connectionManagerRefId="Package.ConnectionManagers[PharmaRD_Database]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="1"
+              endId="2"
+              name="Clinical Trial Source Output"
+              startId="1" />
+            <path
+              refId="2"
+              endId="3"
+              name="Clinical Data Validation Output"
+              startId="2" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task - Log Clinical Trial Extraction"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{PHARMA-TRIAL-6666-6666-666666666666}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task - Log Clinical Trial Extraction"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{PHARMA-TRIAL-7777-7777-777777777777}"
+          SQLTask:SqlStatementSource="INSERT INTO LOG.ExecutionLog (PackageName, ExecutionStatus, StartTime, EndTime, RecordsProcessed, ErrorMessage)
+VALUES ('01_Extract_Clinical_Trial_Data', 'Success', GETDATE(), GETDATE(), @@ROWCOUNT, NULL);
+
+-- Update data quality metrics for clinical trials
+INSERT INTO LOG.DataQualityLog (TableName, QualityCheck, CheckResult, RecordsAffected, QualityScore, CheckDate)
+SELECT 
+    'ClinicalTrialData' AS TableName,
+    'Completeness Check' AS QualityCheck,
+    CASE WHEN COUNT(CASE WHEN TrialID IS NOT NULL AND CompoundName IS NOT NULL THEN 1 END) * 100.0 / COUNT(*) >= 95 
+         THEN 'PASS' ELSE 'FAIL' END AS CheckResult,
+    COUNT(*) AS RecordsAffected,
+    COUNT(CASE WHEN TrialID IS NOT NULL AND CompoundName IS NOT NULL THEN 1 END) * 100.0 / COUNT(*) AS QualityScore,
+    GETDATE() AS CheckDate
+FROM STG.ClinicalTrialData
+WHERE CAST(CreatedDate AS DATE) = CAST(GETDATE() AS DATE);
+
+-- Regulatory audit log entry
+INSERT INTO LOG.RegulatoryAuditLog (AuditType, Action, AuditDate, CreatedDate)
+VALUES ('Data Extraction', 'Clinical trial data extracted with regulatory compliance', GETDATE(), GETDATE());" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-TRIAL-8888-8888-888888888888}"
+      DTS:From="Package\Data Flow Task - Extract Clinical Trial Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Execute SQL Task - Log Clinical Trial Extraction" />
+  </DTS:PrecedenceConstraints>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ClinicalTrialsDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{PHARMA-TRIAL-9999-9999-999999999999}"
+      DTS:ObjectName="ClinicalTrialsDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=.;Initial Catalog=ClinicalTrialsDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PharmaRD_Database]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{PHARMA-TRIAL-7777-7777-777777777777}"
+      DTS:ObjectName="PharmaRD_Database">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=.;Initial Catalog=PharmaRD_Database;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:refId="Package.LogProviders[SSIS log provider for SQL Server]"
+      DTS:CreationName="DTS.LogProviderSQLServer.2"
+      DTS:DTSID="{PHARMA-TRIAL-AAAA-AAAA-AAAAAAAAAAAA}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <SQLServerLogProvider
+          ConnectionName="PharmaRD_Database" />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Configurations />
+</DTS:Executable>

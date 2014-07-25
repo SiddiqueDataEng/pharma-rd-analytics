@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PharmaRDRules>
+  <ClinicalTrialRules>
+    <EnrollmentCriteria>
+      <MinimumEnrollment phase="Phase I" value="20" />
+      <MinimumEnrollment phase="Phase II" value="100" />
+      <MinimumEnrollment phase="Phase III" value="300" />
+      <MaximumEnrollment phase="Phase I" value="100" />
+      <MaximumEnrollment phase="Phase II" value="500" />
+      <MaximumEnrollment phase="Phase III" value="3000" />
+    </EnrollmentCriteria>
+    <TimelineLimits>
+      <MaxDuration phase="Phase I" months="18" />
+      <MaxDuration phase="Phase II" months="36" />
+      <MaxDuration phase="Phase III" months="48" />
+      <MaxDuration phase="Phase IV" months="60" />
+    </TimelineLimits>
+    <QualityThresholds>
+      <DataCompleteness minimum="95" unit="percent" />
+      <ProtocolCompliance minimum="90" unit="percent" />
+      <DropoutRate maximum="20" unit="percent" />
+      <ScreenFailureRate maximum="50" unit="percent" />
+    </QualityThresholds>
+  </ClinicalTrialRules>
+  
+  <SafetyMonitoringRules>
+    <AdverseEventReporting>
+      <SeriousAE reporting_timeframe="24" unit="hours" />
+      <UnexpectedAE reporting_timeframe="15" unit="days" />
+      <PeriodicSafetyUpdate frequency="6" unit="months" />
+      <AnnualSafetyReport frequency="12" unit="months" />
+    </AdverseEventReporting>
+    <SignalDetection>
+      <IncidenceThreshold value="2" unit="percent" />
+      <StatisticalThreshold value="2.0" method="chi_square" />
+      <MinimumCases value="3" />
+      <ReviewPeriod days="30" />
+    </SignalDetection>
+    <RiskAssessment>
+      <LowRisk max_incidence="1" unit="percent" />
+      <MediumRisk max_incidence="5" unit="percent" />
+      <HighRisk max_incidence="10" unit="percent" />
+      <CriticalRisk threshold="10" unit="percent" />
+    </RiskAssessment>
+  </SafetyMonitoringRules>
+  
+  <RegulatoryComplianceRules>
+    <FDARequirements>
+      <IND_Submission required="true" phase="Phase I" />
+      <NDA_Submission required="true" phase="Registration" />
+      <GCP_Compliance required="true" all_phases="true" />
+      <CFR_Part11 electronic_records="true" />
+    </FDARequirements>
+    <EMARequirements>
+      <CTA_Submission required="true" phase="Phase I" />
+      <MAA_Submission required="true" phase="Registration" />
+      <GCP_Compliance required="true" all_phases="true" />
+      <GDPR_Compliance data_privacy="true" />
+    </EMARequirements>
+    <ICH_Guidelines>
+      <ICH_E6_GCP required="true" />
+      <ICH_E2A_Pharmacovigilance required="true" />
+      <ICH_E9_Statistics required="true" />
+      <ICH_Q7_API_Manufacturing required="true" />
+    </ICH_Guidelines>
+    <DataIntegrity>
+      <ALCOA_Plus principles="true" />
+      <AuditTrail required="true" />
+      <ElectronicSignatures required="true" />
+      <DataBackup frequency="daily" />
+    </DataIntegrity>
+  </RegulatoryComplianceRules>
+  
+  <DrugDevelopmentRules>
+    <PhaseCriteria>
+      <PhaseI>
+        <PrimaryObjective>Safety and Tolerability</PrimaryObjective>
+        <Duration min_months="6" max_months="18" />
+        <PatientCount min="20" max="100" />
+        <SuccessCriteria safety_profile="acceptable" />
+      </PhaseI>
+      <PhaseII>
+        <PrimaryObjective>Efficacy and Dose Finding</PrimaryObjective>
+        <Duration min_months="12" max_months="36" />
+        <PatientCount min="100" max="500" />
+        <SuccessCriteria efficacy_signal="positive" />
+      </PhaseII>
+      <PhaseIII>
+        <PrimaryObjective>Confirmatory Efficacy</PrimaryObjective>
+        <Duration min_months="24" max_months="48" />
+        <PatientCount min="300" max="3000" />
+        <SuccessCriteria statistical_significance="p_lt_0.05" />
+      </PhaseIII>
+    </PhaseCriteria>
+    <MilestoneTracking>
+      <CriticalPath identify="true" />
+      <RiskMitigation required="true" />
+      <BudgetTracking variance_threshold="10" unit="percent" />
+      <TimelineTracking delay_threshold="30" unit="days" />
+    </MilestoneTracking>
+  </DrugDevelopmentRules>
+  
+  <ManufacturingQualityRules>
+    <GMP_Compliance>
+      <QualitySystem required="true" />
+      <PersonnelQualification required="true" />
+      <PremisesEquipment validated="true" />
+      <Documentation controlled="true" />
+      <ProductionQualityControl validated="true" />
+    </GMP_Compliance>
+    <QualityControl>
+      <BatchTesting required="true" />
+      <StabilityTesting required="true" />
+      <ImpurityTesting required="true" />
+      <MicrobialTesting required="true" />
+      <EndotoxinTesting required="true" />
+    </QualityControl>
+    <QualityMetrics>
+      <BatchYield minimum="85" unit="percent" />
+      <FirstPassYield minimum="90" unit="percent" />
+      <DeviationRate maximum="5" unit="percent" />
+      <OOS_Rate maximum="2" unit="percent" />
+      <CAPA_Closure within="30" unit="days" />
+    </QualityMetrics>
+  </ManufacturingQualityRules>
+  
+  <DataQualityRules>
+    <ValidationRules>
+      <CompoundName format="alphanumeric" max_length="255" required="true" />
+      <TrialID format="alphanumeric" max_length="50" required="true" />
+      <PatientID format="masked" required="true" />
+      <AdverseEvent medDRA_coded="true" required="true" />
+      <Dates format="ISO8601" required="true" />
+    </ValidationRules>
+    <QualityThresholds>
+      <Completeness minimum="95" unit="percent" />
+      <Accuracy tolerance="2" unit="percent" />
+      <Consistency cross_table="true" />
+      <Timeliness maximum_delay="24" unit="hours" />
+    </QualityThresholds>
+    <OutlierDetection>
+      <StatisticalMethod type="z_score" threshold="3" />
+      <ClinicalReview required="true" />
+      <AutomaticFlagging enabled="true" />
+    </OutlierDetection>
+  </DataQualityRules>
+  
+  <AnalyticsRules>
+    <StatisticalAnalysis>
+      <PowerAnalysis required="true" power="80" alpha="0.05" />
+      <InterimAnalysis allowed="true" stopping_rules="true" />
+      <MultipleComparisons adjustment="bonferroni" />
+      <MissingData method="multiple_imputation" />
+    </StatisticalAnalysis>
+    <EfficacyAnalysis>
+      <PrimaryEndpoint analysis="ITT" />
+      <SecondaryEndpoints analysis="PP" />
+      <SubgroupAnalysis prespecified="true" />
+      <SensitivityAnalysis required="true" />
+    </EfficacyAnalysis>
+    <SafetyAnalysis>
+      <SafetyPopulation all_treated="true" />
+      <AdverseEventCoding medDRA="latest" />
+      <CausalityAssessment method="WHO_UMC" />
+      <SignalDetection method="disproportionality" />
+    </SafetyAnalysis>
+  </AnalyticsRules>
+  
+  <ReportingRules>
+    <ClinicalStudyReports>
+      <ICH_E3_Format required="true" />
+      <TimelineSubmission within="12" unit="months" />
+      <QualityReview required="true" />
+      <RegulatoryReview required="true" />
+    </ClinicalStudyReports>
+    <SafetyReports>
+      <CIOMS_Format required="true" />
+      <MedWatch_Format fda_required="true" />
+      <EudraVigilance_Format ema_required="true" />
+      <PeriodicReports frequency="6" unit="months" />
+    </SafetyReports>
+    <RegulatorySubmissions>
+      <eCTD_Format required="true" />
+      <QualityReview required="true" />
+      <TimelineCompliance required="true" />
+      <ResponseTime maximum="30" unit="days" />
+    </RegulatorySubmissions>
+  </ReportingRules>
+  
+  <MonitoringRules>
+    <RealTimeMonitoring>
+      <SafetySignals check_frequency="daily" />
+      <EnrollmentRate check_frequency="weekly" />
+      <DataQuality check_frequency="daily" />
+      <ProtocolDeviations check_frequency="weekly" />
+    </RealTimeMonitoring>
+    <AlertThresholds>
+      <CriticalSafety response_time="immediate" />
+      <EnrollmentDelay threshold="20" unit="percent" />
+      <DataQualityIssue threshold="90" unit="percent" />
+      <BudgetVariance threshold="15" unit="percent" />
+    </AlertThresholds>
+    <EscalationProcedures>
+      <Level1 internal_team="true" />
+      <Level2 management="true" />
+      <Level3 regulatory_authority="true" />
+      <Level4 sponsor_notification="true" />
+    </EscalationProcedures>
+  </MonitoringRules>
+  
+  <ComplianceAuditRules>
+    <AuditFrequency>
+      <InternalAudit frequency="quarterly" />
+      <ExternalAudit frequency="annually" />
+      <RegulatoryInspection as_required="true" />
+      <SponsorAudit frequency="biannually" />
+    </AuditFrequency>
+    <AuditScope>
+      <DataIntegrity required="true" />
+      <GCP_Compliance required="true" />
+      <SafetyReporting required="true" />
+      <QualityAssurance required="true" />
+    </AuditScope>
+    <DocumentationRequirements>
+      <AuditTrail complete="true" />
+      <SOPs current="true" />
+      <TrainingRecords complete="true" />
+      <QualificationRecords complete="true" />
+    </DocumentationRequirements>
+  </ComplianceAuditRules>
+</PharmaRDRules>

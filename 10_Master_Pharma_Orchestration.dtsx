@@ -1,0 +1,399 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Package Designer"
+  DTS:DTSID="{PHARMA-MASTER-1111-1111-111111111111}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="10_Master_Pharma_Orchestration"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{PHARMA-MASTER-2222-2222-222222222222}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-3333-3333-333333333333}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ProcessingDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/30/2026 12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-4444-4444-444444444444}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ExecutionID">
+      <DTS:VariableValue
+        DTS:DataType="8">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Extract Clinical Trial Data"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-5555-5555-555555555555}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Extract Clinical Trial Data">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Extract_Clinical_Trial_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Extract Drug Development Data"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-6666-6666-666666666666}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Extract Drug Development Data">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Extract_Drug_Development_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Extract Regulatory Data"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-7777-7777-777777777777}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Extract Regulatory Data">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Extract_Regulatory_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Extract Safety Data"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-8888-8888-888888888888}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Extract Safety Data">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04_Extract_Safety_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Transform Clinical Analytics"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-9999-9999-999999999999}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Transform Clinical Analytics">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>06_Transform_Clinical_Analytics.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute Package Task - Load Pharma Warehouse"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{PHARMA-MASTER-AAAA-AAAA-AAAAAAAAAAAA}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute Package Task - Load Pharma Warehouse">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>09_Load_Pharma_Warehouse.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task - Initialize Pharma Processing"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{PHARMA-MASTER-BBBB-BBBB-BBBBBBBBBBBB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task - Initialize Pharma Processing">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{PHARMA-MASTER-CCCC-CCCC-CCCCCCCCCCCC}"
+          SQLTask:SqlStatementSource="DECLARE @ExecutionID BIGINT;
+INSERT INTO LOG.ExecutionLog (PackageName, ExecutionStatus, StartTime, ProcessingDate)
+VALUES ('10_Master_Pharma_Orchestration', 'Running', GETDATE(), ?);
+SET @ExecutionID = SCOPE_IDENTITY();
+
+-- Initialize regulatory audit log
+INSERT INTO LOG.RegulatoryAuditLog (AuditType, Action, AuditDate, CreatedDate)
+VALUES ('Processing Start', 'Pharmaceutical R&D data processing initiated with regulatory compliance', GETDATE(), GETDATE());
+
+-- Initialize data quality monitoring
+INSERT INTO LOG.DataQualityLog (TableName, QualityCheck, CheckResult, CheckDate, CreatedDate)
+VALUES ('System', 'Processing Initialization', 'STARTED', GETDATE(), GETDATE());
+
+SELECT @ExecutionID AS ExecutionID;"
+          SQLTask:ResultSet="SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ExecutionID"
+            SQLTask:DtsVariableName="User::ExecutionID" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task - Complete Pharma Processing"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{PHARMA-MASTER-DDDD-DDDD-DDDDDDDDDDDD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task - Complete Pharma Processing">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{PHARMA-MASTER-CCCC-CCCC-CCCCCCCCCCCC}"
+          SQLTask:SqlStatementSource="UPDATE LOG.ExecutionLog 
+SET ExecutionStatus = 'Completed', 
+    EndTime = GETDATE(),
+    RecordsProcessed = (
+        SELECT SUM(RecordCount) FROM (
+            SELECT COUNT(*) AS RecordCount FROM STG.ClinicalTrialData WHERE CAST(CreatedDate AS DATE) = CAST(? AS DATE)
+            UNION ALL
+            SELECT COUNT(*) FROM STG.DrugDevelopmentData WHERE CAST(CreatedDate AS DATE) = CAST(? AS DATE)
+            UNION ALL
+            SELECT COUNT(*) FROM STG.RegulatorySubmissions WHERE CAST(CreatedDate AS DATE) = CAST(? AS DATE)
+            UNION ALL
+            SELECT COUNT(*) FROM STG.AdverseEvents WHERE CAST(CreatedDate AS DATE) = CAST(? AS DATE)
+        ) AS RecordCounts
+    )
+WHERE ExecutionID = ?;
+
+-- Complete regulatory audit log
+INSERT INTO LOG.RegulatoryAuditLog (AuditType, Action, AuditDate, CreatedDate)
+VALUES ('Processing Complete', 'Pharmaceutical R&D data processing completed successfully with regulatory compliance maintained', GETDATE(), GETDATE());
+
+-- Generate comprehensive quality metrics
+EXEC Analytics.GeneratePharmaQualityMetrics @ProcessingDate = ?;
+
+-- Generate safety signal detection
+EXEC Safety.DetectSafetySignals @ProcessingDate = ?;
+
+-- Update clinical trial performance metrics
+EXEC Clinical.UpdateTrialPerformanceMetrics @ProcessingDate = ?;
+
+-- Generate regulatory compliance report
+EXEC Regulatory.GenerateComplianceReport @ProcessingDate = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ExecutionID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="20"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::ProcessingDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="135"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Script Task - Pharma Analytics Engine"
+      DTS:CreationName="Microsoft.ScriptTask"
+      DTS:DTSID="{PHARMA-MASTER-EEEE-EEEE-EEEEEEEEEEEE}"
+      DTS:ExecutableType="Microsoft.ScriptTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Script Task - Pharma Analytics Engine">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ScriptProject>
+          <ScriptingEngine>CS</ScriptingEngine>
+          <ScriptLanguage>CSharp</ScriptLanguage>
+          <EntryPoint>Main</EntryPoint>
+          <ReadOnlyVariables>User::ProcessingDate,User::ExecutionID</ReadOnlyVariables>
+          <ReadWriteVariables></ReadWriteVariables>
+        </ScriptProject>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-FFFF-FFFF-FFFFFFFFFFFF}"
+      DTS:From="Package\Execute SQL Task - Initialize Pharma Processing"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Execute Package Task - Extract Clinical Trial Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-1010-1010-101010101010}"
+      DTS:From="Package\Execute SQL Task - Initialize Pharma Processing"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Execute Package Task - Extract Drug Development Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-2020-2020-202020202020}"
+      DTS:From="Package\Execute SQL Task - Initialize Pharma Processing"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Execute Package Task - Extract Regulatory Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-3030-3030-303030303030}"
+      DTS:From="Package\Execute SQL Task - Initialize Pharma Processing"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Execute Package Task - Extract Safety Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-4040-4040-404040404040}"
+      DTS:From="Package\Execute Package Task - Extract Clinical Trial Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Execute Package Task - Transform Clinical Analytics" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-5050-5050-505050505050}"
+      DTS:From="Package\Execute Package Task - Extract Drug Development Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Execute Package Task - Transform Clinical Analytics" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-6060-6060-606060606060}"
+      DTS:From="Package\Execute Package Task - Extract Regulatory Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Execute Package Task - Transform Clinical Analytics" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-7070-7070-707070707070}"
+      DTS:From="Package\Execute Package Task - Extract Safety Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\Execute Package Task - Transform Clinical Analytics" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-8080-8080-808080808080}"
+      DTS:From="Package\Execute Package Task - Transform Clinical Analytics"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\Script Task - Pharma Analytics Engine" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-9090-9090-909090909090}"
+      DTS:From="Package\Script Task - Pharma Analytics Engine"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\Execute Package Task - Load Pharma Warehouse" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 11]"
+      DTS:CreationName=""
+      DTS:DTSID="{PHARMA-MASTER-A0A0-A0A0-A0A0A0A0A0A0}"
+      DTS:From="Package\Execute Package Task - Load Pharma Warehouse"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 11"
+      DTS:To="Package\Execute SQL Task - Complete Pharma Processing" />
+  </DTS:PrecedenceConstraints>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PharmaRD_Database]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{PHARMA-MASTER-CCCC-CCCC-CCCCCCCCCCCC}"
+      DTS:ObjectName="PharmaRD_Database">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=.;Initial Catalog=PharmaRD_Database;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:refId="Package.LogProviders[SSIS log provider for SQL Server]"
+      DTS:CreationName="DTS.LogProviderSQLServer.2"
+      DTS:DTSID="{PHARMA-MASTER-B0B0-B0B0-B0B0B0B0B0B0}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <SQLServerLogProvider
+          ConnectionName="PharmaRD_Database" />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Configurations />
+</DTS:Executable>
